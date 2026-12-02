@@ -1,0 +1,110 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "流れの入力(版 1)",
+  "description": "流れのページに描く投稿の一覧と、レーン・期間・場面・予定。nostr-flow-extract が書き出し、nostr-flow-page が読む。型は src/flow/build.ts の FlowInput。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "title", "window", "lanes", "posts"],
+  "properties": {
+    "version": { "const": 1 },
+    "title": { "type": "string", "minLength": 1 },
+    "window": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["from", "until"],
+      "properties": {
+        "from": { "$ref": "#/$defs/time" },
+        "until": { "$ref": "#/$defs/time" }
+      }
+    },
+    "lanes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*$" },
+          "name": { "type": "string", "minLength": 1 },
+          "color": { "$ref": "#/$defs/color" },
+          "color_dark": { "$ref": "#/$defs/color" },
+          "default": { "type": "boolean" }
+        }
+      }
+    },
+    "moments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["from", "until", "title", "together"],
+        "properties": {
+          "from": { "$ref": "#/$defs/time" },
+          "until": { "$ref": "#/$defs/time" },
+          "title": { "type": "string", "minLength": 1 },
+          "terms": { "type": "array", "items": { "type": "string" } },
+          "people": { "type": "integer", "minimum": 0 },
+          "planned": {
+            "oneOf": [
+              { "type": "null" },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["at", "title"],
+                "properties": {
+                  "at": { "$ref": "#/$defs/time" },
+                  "title": { "type": "string" }
+                }
+              }
+            ]
+          },
+          "together": { "type": "boolean" }
+        }
+      }
+    },
+    "schedule": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["from", "until", "title"],
+        "properties": {
+          "from": { "$ref": "#/$defs/time" },
+          "until": { "$ref": "#/$defs/time" },
+          "title": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "posts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["at", "lane", "content"],
+        "properties": {
+          "at": { "$ref": "#/$defs/time" },
+          "name": { "type": ["string", "null"] },
+          "pubkey": { "type": "string" },
+          "avatar": { "type": ["string", "null"] },
+          "lane": { "type": "string" },
+          "content": { "type": "string" },
+          "warning": { "type": "boolean" },
+          "bot": { "type": "boolean" },
+          "kind": { "enum": ["tagged", "picked", "other"] },
+          "why": { "type": "string" },
+          "marks": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "row_minutes": { "type": "integer", "minimum": 1 },
+    "time_zone": { "type": "string" },
+    "skip_empty_rows": { "type": "boolean" },
+    "coverage": { "type": "string" },
+    "note": { "type": "string" }
+  },
+  "$defs": {
+    "time": { "type": "integer", "minimum": 0 },
+    "color": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" }
+  }
+}

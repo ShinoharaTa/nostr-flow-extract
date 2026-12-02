@@ -1,0 +1,30 @@
+{
+  "name": "nostr-flow-extract",
+  "version": "0.1.0",
+  "private": true,
+  "description": "nostr-topic-digest の書き出しとイベントの定義から、場面を見つけて載せる投稿を決め、流れのページの入力(JSON)を出す",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "extract": "tsx src/cli/extract.ts"
+  },
+  "dependencies": {
+    "ajv": "8.20.0",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.9",
+    "@types/node": "^22.20.7",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.12"
+  }
+}
